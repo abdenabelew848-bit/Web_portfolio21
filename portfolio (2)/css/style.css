@@ -1,0 +1,52 @@
+/* Colors: change them in one place */
+:root {
+  --bg: #080A0E;
+  --bg2: #10131A;
+  --card: #161A22;
+  --gold: #D6B66D;
+  --gold-hover: #E5C987;
+  --text: #FFFFFF;
+  --gray: #A1A1AA;
+  --border: #242A35;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; line-height: 1.7; background: var(--bg); color: var(--text); }
+
+/* Menu */
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 20px 6%; background: var(--bg2); border-bottom: 1px solid var(--border); }
+nav { display: flex; flex-wrap: wrap; gap: 20px; }
+a { color: var(--gold); transition: color .2s; }
+a:hover { color: var(--gold-hover); }
+nav a { color: var(--text); text-decoration: none; }
+nav a.active { color: var(--gold); }
+
+/* Page content */
+main { max-width: 1000px; margin: 0 auto; padding: 40px 20px; min-height: 75vh; }
+h1, h2 { line-height: 1.25; }
+h2 { color: var(--gold); margin-top: 40px; }
+p, li { color: var(--gray); }
+
+/* Home */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+.hero img { width: 100%; max-width: 380px; height: auto; border: 2px solid var(--gold); border-radius: 8px; }
+.button { display: inline-block; padding: 10px 24px; background: var(--gold); color: var(--bg); text-decoration: none; border-radius: 6px; }
+.button:hover { background: var(--gold-hover); color: var(--bg); }
+
+/* Pictures: height auto keeps the whole image, nothing is cut */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start; }
+figure { margin: 0; padding: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 10px; color: var(--gray); }
+
+footer { text-align: center; padding: 20px; color: var(--gray); border-top: 1px solid var(--border); }
+
+/* One picture under another */
+.stack { display: grid; gap: 24px; max-width: 600px; }
+
+/* Menu button (phones only) */
+#menu-btn { display: none; background: var(--gold); border: 0; border-radius: 6px; padding: 6px 14px; }
+@media (max-width: 600px) {
+  #menu-btn { display: block; }
+  nav { display: none; width: 100%; }
+  nav.open { display: flex; flex-direction: column; }
+}
